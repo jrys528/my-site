@@ -1,0 +1,156 @@
+/* 全局重置与背景 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+/* 标题区 */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #7f8c8d;
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* 表单卡片 */
+#messageForm {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+#messageForm input, 
+#messageForm textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+#messageForm input:focus, 
+#messageForm textarea:focus {
+    border-color: #6c5ce7;
+}
+
+#messageForm textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+#messageForm button {
+    width: 100%;
+    padding: 12px;
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+#messageForm button:hover {
+    background: #5a4bcf;
+}
+
+#messageForm button:active {
+    transform: scale(0.98);
+}
+
+/* 留言卡片列表 */
+.message-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.empty-tip {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 10px;
+}
+
+.message-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.message-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.message-card h4 {
+    margin: 0 0 10px 0;
+    color: #6c5ce7;
+    font-size: 16px;
+}
+
+.message-card p {
+    margin: 0 0 15px 0;
+    color: #333;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* 点赞按钮 */
+.like-btn {
+    background: #ffeaa7;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: #d63031;
+    transition: background 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.like-btn:hover {
+    background: #fdcb6e;
+}
+
+.like-btn:active {
+    transform: scale(0.95);
+}
+
+.like-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>树洞 U2.0 - 你的学号</title>
+    <!-- 引入外部 CSS -->
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>🌳 树洞 U2.0</h1>
+        <p class="subtitle">在这里，留下你的声音</p>
+
+        <!-- 留言表单 -->
+        <form id="messageForm" action="/<%= studentId %>/submit" method="POST" onsubmit="return validateForm()">
+            <input type="text" id="nickname" name="nickname" placeholder="你的昵称 (必填)">
+            <textarea id="content" name="content" placeholder="说点什么吧... (必填)"></textarea>
+            <button type="submit">发送留言</button>
+        </form>
+
+        <!-- 留言列表 -->
+        <div class="message-list">
+            <% if(messages.length===0) { %>
+                <div class="empty-tip">还没有留言，快来抢沙发吧！</div>
+                <% } %>
+
+                    <% messages.forEach(msg=> { %>
+                        <div class="message-card">
+                            <h4>👤 <%= msg.nickname %>
+                            </h4>
+                            <p>
+                                <%= msg.content %>
+                            </p>
+
+                            <!-- 点赞按钮 -->
+                            <!-- 必须要有 data-id 和 handleLike(this) -->
+                            <button class="like-btn" data-id="<%= msg.id %>" onclick="handleLike(this)">
+                                👍 点赞 <span class="like-count">
+                                    <%= msg.likes || 0 %>
+                                </span>
+                            </button>
+                        </div>
+                        <% }) %>
+        </div>
+    </div>
+
+    <script>
+        // 1. 输入校验（保持不变）
+        function validateForm() {
+            const nickname = document.getElementById('nickname').value.trim();
+            const content = document.getElementById('content').value.trim();
+            if (!nickname || !content) {
+                alert("昵称和内容都不能为空，请填写完整！");
+                return false;
+            }
+            return true;
+        }
+
+        // 2. 页面加载时，检查哪些留言已经点过赞了
+        document.addEventListener("DOMContentLoaded", () => {
+            let likedArray = [];
+            try {
+                likedArray = JSON.parse(localStorage.getItem('liked_messages')) || [];
+            } catch (e) {
+                likedArray = [];
+            }
+
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                const msgId = btn.getAttribute('data-id');
+                if (msgId && likedArray.includes(msgId)) {
+                    disableButton(btn);
+                }
+            });
+        });
+
+        // 统一处理按钮变灰的逻辑
+        function disableButton(btn) {
+            btn.disabled = true;
+            btn.style.background = '#e0e0e0';
+            btn.style.color = '#888';
+            // 保持原来的数字不变
+            const count = btn.querySelector('.like-count').textContent;
+            btn.innerHTML = `👍 已点赞 <span class="like-count">${count}</span>`;
+        }
+
+        // 3. 点赞逻辑
+        function handleLike(btnElement) {
+            const messageId = btnElement.getAttribute('data-id');
+            const studentId = "<%= studentId %>";
+
+            let likedArray = [];
+            try {
+                likedArray = JSON.parse(localStorage.getItem('liked_messages')) || [];
+            } catch (e) {
+                likedArray = [];
+            }
+
+            if (likedArray.includes(messageId)) {
+                alert('你已经点过赞啦，不要贪心哦！');
+                return;
+            }
+
+            // 先禁用按钮防止连点
+            btnElement.disabled = true;
+
+            fetch(`/${studentId}/api/like/${messageId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // 更新数字
+                        btnElement.querySelector('.like-count').textContent = data.likes;
+                        // 存入缓存
+                        likedArray.push(messageId);
+                        localStorage.setItem('liked_messages', JSON.stringify(likedArray));
+                        // 变灰
+                        disableButton(btnElement);
+                    } else {
+                        alert('点赞失败');
+                        btnElement.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('网络错误，请检查后台是否运行');
+                    btnElement.disabled = false;
+                });
+        }
+    </script>
+</body>
+
+</html>
